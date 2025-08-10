@@ -4,6 +4,9 @@
 
 ⚠️ 不推荐外部使用，避免版权问题！
 
+示例网址：http://music.chatpaper.top
+
+
 ## ✨ 功能特性
 
 ### 🎧 音频管理
@@ -76,7 +79,10 @@ pip install -r requirements.txt
 ```
 
 ### 3. 安装 BBDown
-请参考 [BBDown 官方文档](https://github.com/nilaoda/BBDown) 进行安装。
+相关软件请参考 [BBDown 官方文档](https://github.com/nilaoda/BBDown) 。
+
+只需要确保下载后的文件可以执行即可。
+
 
 ### 4. 配置 FFmpeg
 确保系统已安装 FFmpeg 并可在命令行中使用。
@@ -87,6 +93,8 @@ python main.py
 ```
 
 服务将在 `http://localhost:11210` 启动。
+
+分享内网IP，即可同步访问。也可以转发到一个域名，小范围使用。
 
 ## 🚀 使用指南
 

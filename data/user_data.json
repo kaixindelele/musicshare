@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "created_at": "2025-08-05T01:06:34.528944",
+  "last_updated": "2025-08-09T18:40:41.996940",
+  "total_count": 1,
+  "audio_recommendations": [
+    {
+      "id": "2e3f713b-0819-426a-b9b7-46ebaa6516d6",
+      "title": "12:02.634] - 视频标题: 【肥皂菌】战狐 （又换了一个姿势",
+      "song_name": "【肥皂菌】战狐",
+      "link_or_id": "BV16s411q73b",
+      "recommendation_text": "提神",
+      "nickname": "测试",
+      "audio_file_path": "audio_files/2025_08/BV16s411q73b.wav",
+      "cover_image_path": null,
+      "upload_time": "2025-08-07T16:10:31.381179",
+      "year_month": "2025_08",
+      "likes": 0,
+      "downloads": 0,
+      "play_count": 2,
+      "source": "bilibili",
+      "duration": null,
+      "file_size": null,
+      "tags": [
+        "古风"
+      ]
+    }
+  ]
+}

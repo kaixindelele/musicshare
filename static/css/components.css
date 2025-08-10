@@ -1,0 +1,403 @@
+
+/* ========== 上传进度组件 ========== */
+/* 修改说明：调整上传进度条的显示效果 */
+.upload-progress {
+    margin-top: var(--spacing-lg, 1.5rem);
+    background: var(--bg-white, white);
+    border-radius: var(--radius-medium, 10px);
+    padding: var(--spacing-md, 1rem);
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+    box-shadow: var(--shadow-small, 0 2px 10px rgba(0, 0, 0, 0.08));
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm, 0.5rem);
+    font-weight: var(--font-semibold, 600);
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--border-color, #e1e5e9);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    transition: width var(--transition-normal, 0.3s ease);
+    border-radius: 4px;
+}
+
+/* ========== 统计卡片组件 ========== */
+/* 修改说明：调整统计信息卡片的样式 */
+.stats-section h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-xl, 2rem);
+    color: var(--text-color, #333);
+    font-size: var(--font-3xl, 2rem);
+    font-weight: var(--font-bold, 700);
+}
+
+.stat-icon {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto var(--spacing-md, 1rem);
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal, 0.3s ease);
+}
+
+.stat-icon i {
+    font-size: var(--font-xl, 1.5rem);
+    color: white;
+}
+
+.stat-content h3 {
+    font-size: var(--font-3xl, 2rem);
+    font-weight: var(--font-bold, 700);
+    color: var(--text-color, #333);
+    margin-bottom: var(--spacing-sm, 0.5rem);
+}
+
+.stat-content p {
+    color: var(--text-secondary, #666);
+    font-weight: var(--font-medium, 500);
+    font-size: var(--font-base, 1rem);
+}
+
+/* ========== 热门音乐组件 ========== */
+/* 修改说明：调整热门音乐展示区域的样式 */
+.popular-music {
+    margin-bottom: var(--spacing-2xl, 3rem);
+}
+
+.popular-music h3 {
+    font-size: var(--font-2xl, 1.5rem);
+    margin-bottom: var(--spacing-lg, 1.5rem);
+    color: var(--text-color, #333);
+    text-align: center;
+    font-weight: var(--font-bold, 700);
+}
+
+.popular-card h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 0.5rem);
+    margin-bottom: var(--spacing-md, 1rem);
+    color: var(--primary-color, #667eea);
+    font-size: var(--font-lg, 1.1rem);
+    font-weight: var(--font-semibold, 600);
+}
+
+.popular-card h4 i {
+    font-size: var(--font-xl, 1.2rem);
+}
+
+.popular-title {
+    font-size: var(--font-lg, 1.1rem);
+    font-weight: var(--font-semibold, 600);
+    color: var(--text-color, #333);
+    margin-bottom: var(--spacing-sm, 0.5rem);
+    line-height: 1.4;
+}
+
+.popular-meta {
+    font-size: var(--font-sm, 0.9rem);
+    color: var(--text-muted, #888);
+}
+
+/* ========== 月度统计表格 ========== */
+/* 修改说明：调整统计表格的样式 */
+.monthly-stats h3 {
+    font-size: var(--font-2xl, 1.5rem);
+    margin-bottom: var(--spacing-lg, 1.5rem);
+    color: var(--text-color, #333);
+    text-align: center;
+    font-weight: var(--font-bold, 700);
+}
+
+.stats-table {
+    background: var(--bg-white, white);
+    border-radius: var(--radius-large, 15px);
+    overflow: hidden;
+    box-shadow: var(--shadow-medium, 0 4px 20px rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+}
+
+.stats-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.stats-table th {
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    color: white;
+    padding: var(--spacing-md, 1rem);
+    text-align: left;
+    font-weight: var(--font-semibold, 600);
+    font-size: var(--font-base, 1rem);
+}
+
+.stats-table td {
+    padding: var(--spacing-md, 1rem);
+    border-bottom: 1px solid var(--border-color, #f0f0f0);
+    font-size: var(--font-base, 1rem);
+}
+
+.stats-table tr:hover {
+    background: var(--bg-light, #f8f9ff);
+}
+
+.stats-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========== 音频播放器组件 ========== */
+/* 修改说明：调整底部音频播放器的样式和控件 */
+.player-info h4 {
+    font-size: var(--font-base, 1rem);
+    font-weight: var(--font-semibold, 600);
+    color: var(--text-color, #333);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+}
+
+.player-info p {
+    font-size: var(--font-sm, 0.9rem);
+    color: var(--text-secondary, #666);
+    margin: 0;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal, 0.3s ease);
+    flex-shrink: 0;
+}
+
+.control-btn:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-primary, 0 4px 15px rgba(102, 126, 234, 0.3));
+}
+
+.close-btn {
+    background: var(--error-color, #e74c3c);
+}
+
+.close-btn:hover {
+    background: var(--error-hover, #c0392b);
+    box-shadow: var(--shadow-error, 0 4px 15px rgba(231, 76, 60, 0.3));
+}
+
+.progress-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md, 1rem);
+    min-width: 0;
+}
+
+.time-current,
+.time-total {
+    font-size: var(--font-sm, 0.9rem);
+    color: var(--text-secondary, #666);
+    min-width: 40px;
+    font-weight: var(--font-medium, 500);
+    font-family: 'Courier New', monospace;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--border-color, #e1e5e9);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: all var(--transition-normal, 0.3s ease);
+}
+
+.progress-bar:hover {
+    height: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    border-radius: 3px;
+    transition: width 0.1s ease;
+    position: relative;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background: white;
+    border: 2px solid var(--primary-color, #667eea);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity var(--transition-normal, 0.3s ease);
+}
+
+.progress-bar:hover .progress-fill::after {
+    opacity: 1;
+}
+
+/* ========== 消息提示组件 ========== */
+/* 修改说明：调整消息提示的样式和动画效果 */
+.message-toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: var(--bg-white, white);
+    border-radius: var(--radius-medium, 10px);
+    padding: var(--spacing-md, 1rem) var(--spacing-lg, 1.5rem);
+    box-shadow: var(--shadow-large, 0 8px 30px rgba(0, 0, 0, 0.15));
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: var(--z-toast, 1000);
+    min-width: 300px;
+    max-width: 500px;
+    animation: slideIn 0.3s ease;
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+}
+
+.message-toast.success {
+    border-left: 4px solid var(--success-color, #27ae60);
+    color: var(--success-color, #27ae60);
+}
+
+.message-toast.error {
+    border-left: 4px solid var(--error-color, #e74c3c);
+    color: var(--error-color, #e74c3c);
+}
+
+.message-toast.warning {
+    border-left: 4px solid var(--warning-color, #f39c12);
+    color: var(--warning-color, #f39c12);
+}
+
+.message-toast.info {
+    border-left: 4px solid var(--info-color, #3498db);
+    color: var(--info-color, #3498db);
+}
+
+.message-toast i {
+    font-size: var(--font-lg, 1.125rem);
+    flex-shrink: 0;
+}
+
+.message-toast span {
+    flex: 1;
+    color: var(--text-color, #333);
+    font-weight: var(--font-medium, 500);
+    line-height: 1.4;
+}
+
+.toast-close {
+    background: none;
+    border: none;
+    color: var(--text-muted, #888);
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all var(--transition-normal, 0.3s ease);
+    flex-shrink: 0;
+}
+
+.toast-close:hover {
+    background: var(--bg-gray, #f5f5f5);
+    color: var(--text-color, #333);
+}
+
+/* ========== 搜索组件 ========== */
+/* 修改说明：调整搜索框和搜索按钮的样式 */
+.search-input {
+    flex: 1;
+    padding: 0.75rem var(--spacing-md, 1rem);
+    border: 2px solid var(--border-color, #e1e5e9);
+    border-right: none;
+    border-radius: var(--radius-medium, 10px) 0 0 var(--radius-medium, 10px);
+    font-size: var(--font-base, 1rem);
+    transition: all var(--transition-normal, 0.3s ease);
+    background: var(--bg-white, white);
+    color: var(--text-color, #333);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-color, #667eea);
+    box-shadow: 0 0 0 3px var(--primary-light, rgba(102, 126, 234, 0.1));
+}
+
+.search-input::placeholder {
+    color: var(--text-muted, #888);
+}
+
+.search-btn {
+    padding: 0.75rem var(--spacing-lg, 1.5rem);
+    border: 2px solid var(--primary-color, #667eea);
+    border-left: none;
+    border-radius: 0 var(--radius-medium, 10px) var(--radius-medium, 10px) 0;
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    color: white;
+    cursor: pointer;
+    font-weight: var(--font-semibold, 600);
+    transition: all var(--transition-normal, 0.3s ease);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 0.5rem);
+}
+
+.search-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-primary, 0 4px 15px rgba(102, 126, 234, 0.3));
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted, #888);
+    cursor: pointer;
+    padding: var(--spacing-sm, 0.5rem);
+    border-radius: 50%;
+    transition: all var(--transition-normal, 0.3s ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clear-search-btn:hover {
+    background: var(--bg-gray, #f5f5f5);
+    color: var(--text-color, #333);
+}

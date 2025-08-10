@@ -1,0 +1,455 @@
+
+/* ========== 响应式断点 ========== */
+/* 修改说明：定义不同屏幕尺寸下的布局调整 */
+
+/* 平板设备 (768px 及以下) */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-md, 1rem);
+    }
+    
+    .header-content {
+        flex-direction: column;
+        gap: var(--spacing-md, 1rem);
+        padding: var(--spacing-md, 1rem) 0;
+    }
+    
+    .nav-menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .nav-btn {
+        padding: 0.5rem var(--spacing-md, 1rem);
+        font-size: var(--font-sm, 0.9rem);
+    }
+    
+    .view-container {
+        padding: var(--spacing-lg, 1.5rem);
+        border-radius: var(--radius-large, 15px);
+    }
+    
+    /* 🔥 平板设备筛选区域调整 */
+    .filter-row {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md, 1rem);
+    }
+    
+    .filter-group,
+    .search-group {
+        width: 100%;
+    }
+    
+    .search-input-container {
+        flex-direction: column;
+        border-radius: var(--radius-medium, 10px);
+    }
+    
+    .search-input {
+        border-radius: var(--radius-medium, 10px) var(--radius-medium, 10px) 0 0;
+        border-right: 2px solid var(--border-color, #e1e5e9);
+        height: 48px;
+    }
+    
+    .search-btn {
+        border-radius: 0 0 var(--radius-medium, 10px) var(--radius-medium, 10px);
+        border-left: 2px solid var(--primary-color, #667eea);
+        border-top: 1px solid var(--primary-color, #667eea);
+        height: 48px;
+    }
+    
+    .clear-search-btn {
+        right: var(--spacing-md, 1rem);
+        top: 24px; /* 调整到输入框中心 */
+    }
+    
+    .audio-card {
+        flex-direction: column;
+        gap: var(--spacing-md, 1rem);
+    }
+    
+    .audio-actions {
+        flex-direction: row;
+        justify-content: space-around;
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .popular-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 手机设备 (480px 及以下) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 var(--spacing-sm, 0.5rem);
+    }
+    
+    .logo h1 {
+        font-size: var(--font-xl, 1.25rem);
+    }
+    
+    .nav-btn {
+        padding: 0.5rem var(--spacing-sm, 0.5rem);
+        font-size: var(--font-sm, 0.9rem);
+        min-height: 40px;
+    }
+    
+    .nav-btn span {
+        display: none; /* 只显示图标 */
+    }
+    
+    .view-container {
+        padding: var(--spacing-md, 1rem);
+        border-radius: var(--radius-medium, 10px);
+    }
+    
+    .filter-section {
+        padding: var(--spacing-md, 1rem);
+    }
+    
+    .filter-select {
+        height: 40px;
+        font-size: var(--font-sm, 0.9rem);
+    }
+    
+    .search-input {
+        height: 40px;
+        font-size: var(--font-sm, 0.9rem);
+        padding: 0 var(--spacing-md, 1rem);
+    }
+    
+    .search-btn {
+        height: 40px;
+        padding: 0 var(--spacing-md, 1rem);
+        font-size: var(--font-sm, 0.9rem);
+        min-width: 60px;
+    }
+    
+    .audio-card {
+        padding: var(--spacing-md, 1rem);
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md, 1rem);
+    }
+    
+    .pagination {
+        gap: var(--spacing-sm, 0.5rem);
+    }
+    
+    .page-btn {
+        width: 36px;
+        height: 36px;
+        font-size: var(--font-sm, 0.9rem);
+    }
+    
+    .page-info {
+        font-size: var(--font-sm, 0.9rem);
+        padding: 0 var(--spacing-sm, 0.5rem);
+    }
+}
+
+/* 大屏设备 (1200px 及以上) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1200px;
+    }
+    
+    .filter-row {
+        max-width: 1200px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(5, 2fr);
+    }
+    
+    .popular-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .audio-list {
+        gap: var(--spacing-xl, 2rem);
+    }
+}
+
+/* ========== 动画效果 ========== */
+/* 修改说明：定义页面动画和过渡效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+        animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+        transform: translate3d(0, 0, 0);
+    }
+    40%, 43% {
+        animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+        transform: translate3d(0, -8px, 0);
+    }
+    70% {
+        animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+        transform: translate3d(0, -4px, 0);
+    }
+    90% {
+        transform: translate3d(0, -2px, 0);
+    }
+}
+
+/* 动画工具类 */
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-in {
+    animation: slideIn 0.6s ease-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s infinite;
+}
+
+.animate-bounce {
+    animation: bounce 1s infinite;
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+/* ========== 可访问性增强 ========== */
+/* 修改说明：提高页面可访问性的样式 */
+
+/* 焦点可见性 */
+*:focus-visible {
+    outline: 2px solid var(--primary-color, #667eea);
+    outline-offset: 2px;
+    border-radius: var(--radius-small, 4px);
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 高对比度模式 */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #000080;
+        --text-color: #000000;
+        --bg-white: #ffffff;
+        --border-color: #000000;
+        --shadow-small: none;
+        --shadow-medium: none;
+        --shadow-large: none;
+    }
+    
+    .filter-select,
+    .search-input,
+    .search-btn {
+        border-width: 2px;
+        border-color: #000000;
+    }
+}
+
+/* 暗色主题偏好 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-white: #1a1a1a;
+        --bg-light: #2d2d2d;
+        --text-color: #ffffff;
+        --text-secondary: #cccccc;
+        --text-muted: #999999;
+        --border-color: #404040;
+        --border-light: rgba(255, 255, 255, 0.1);
+        --card-background: rgba(42, 42, 42, 0.95);
+        --header-background: rgba(26, 26, 26, 0.95);
+    }
+    
+    .filter-section {
+        background: var(--bg-light, #2d2d2d);
+    }
+    
+    .audio-card,
+    .stat-card,
+    .popular-card {
+        background: var(--bg-light, #2d2d2d);
+        border-color: var(--border-light, rgba(255, 255, 255, 0.1));
+    }
+}
+
+/* ========== 打印样式 ========== */
+/* 修改说明：针对打印的样式优化 */
+@media print {
+    .header,
+    .nav-menu,
+    .filter-section,
+    .audio-actions,
+    .pagination,
+    .audio-player {
+        display: none !important;
+    }
+    
+    .view-container {
+        box-shadow: none;
+        border: 1px solid #000;
+        background: white;
+    }
+    
+    .audio-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        margin-bottom: var(--spacing-md, 1rem);
+        break-inside: avoid;
+    }
+    
+    * {
+        color: black !important;
+        background: white !important;
+    }
+}
+
+/* ========== 工具类补充 ========== */
+/* 修改说明：常用的工具类 */
+
+/* 显示/隐藏 */
+.hidden { display: none !important; }
+.invisible { visibility: hidden !important; }
+.visible { visibility: visible !important; }
+
+/* 文本对齐 */
+.text-left { text-align: left !important; }
+.text-center { text-align: center !important; }
+.text-right { text-align: right !important; }
+.text-justify { text-align: justify !important; }
+
+/* 文本变换 */
+.uppercase { text-transform: uppercase !important; }
+.lowercase { text-transform: lowercase !important; }
+.capitalize { text-transform: capitalize !important; }
+
+/* 字体粗细 */
+.font-light { font-weight: 300 !important; }
+.font-normal { font-weight: 400 !important; }
+.font-medium { font-weight: 500 !important; }
+.font-semibold { font-weight: 600 !important; }
+.font-bold { font-weight: 700 !important; }
+
+/* 溢出处理 */
+.overflow-hidden { overflow: hidden !important; }
+.overflow-auto { overflow: auto !important; }
+.overflow-scroll { overflow: scroll !important; }
+
+.text-ellipsis {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* 定位 */
+.relative { position: relative !important; }
+.absolute { position: absolute !important; }
+.fixed { position: fixed !important; }
+.sticky { position: sticky !important; }
+
+/* Z-index */
+.z-0 { z-index: 0 !important; }
+.z-10 { z-index: 10 !important; }
+.z-20 { z-index: 20 !important; }
+.z-30 { z-index: 30 !important; }
+.z-40 { z-index: 40 !important; }
+.z-50 { z-index: 50 !important; }
+
+/* 宽度 */
+.w-full { width: 100% !important; }
+.w-auto { width: auto !important; }
+.w-fit { width: fit-content !important; }
+
+/* 高度 */
+.h-full { height: 100% !important; }
+.h-auto { height: auto !important; }
+.h-fit { height: fit-content !important; }
+
+/* 圆角 */
+.rounded-none { border-radius: 0 !important; }
+.rounded-sm { border-radius: var(--radius-small, 4px) !important; }
+.rounded { border-radius: var(--radius-medium, 10px) !important; }
+.rounded-lg { border-radius: var(--radius-large, 15px) !important; }
+.rounded-xl { border-radius: var(--radius-xl, 20px) !important; }
+.rounded-full { border-radius: 50% !important; }
+
+/* 阴影 */
+.shadow-none { box-shadow: none !important; }
+.shadow-sm { box-shadow: var(--shadow-small) !important; }
+.shadow { box-shadow: var(--shadow-medium) !important; }
+.shadow-lg { box-shadow: var(--shadow-large) !important; }
+
+/* 过渡 */
+.transition-none { transition: none !important; }
+.transition-all { transition: all var(--transition-normal, 0.3s ease) !important; }
+.transition-fast { transition: all 0.15s ease !important; }
+.transition-slow { transition: all 0.6s ease !important; }
+
+/* 光标 */
+.cursor-pointer { cursor: pointer !important; }
+.cursor-default { cursor: default !important; }
+.cursor-not-allowed { cursor: not-allowed !important; }
+.cursor-wait { cursor: wait !important; }
+
+/* 用户选择 */
+.select-none { user-select: none !important; }
+.select-text { user-select: text !important; }
+.select-all { user-select: all !important; }
+
+/* 指针事件 */
+.pointer-events-none { pointer-events: none !important; }
+.pointer-events-auto { pointer-events: auto !important; }
+
+/* 滚动行为 */
+.scroll-smooth { scroll-behavior: smooth !important; }
+.scroll-auto { scroll-behavior: auto !important; }

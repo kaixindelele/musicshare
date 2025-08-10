@@ -1,0 +1,657 @@
+/* ========== 月度音乐精选系统 - 布局样式文件 ========== */
+/* 
+ * 文件功能：定义页面整体布局、导航、容器、响应式布局
+ * 修改影响：影响页面结构和响应式表现
+ * 主要内容：头部导航、主容器、网格系统、分页、响应式断点
+ */
+
+/* ========== 主容器布局 ========== */
+/* 修改说明：调整容器宽度会影响整个页面的内容宽度 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg, 1.5rem);
+    width: 70%;
+}
+
+/* ========== 头部导航布局 ========== */
+/* 修改说明：调整头部导航的布局和定位 */
+.header {
+    background: var(--header-background, rgba(255, 255, 255, 0.95));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-medium, 0 4px 20px rgba(0, 0, 0, 0.08));
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky, 200);
+    border-bottom: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md, 1rem) 0;
+    min-height: 64px;
+}
+
+/* ========== Logo 区域布局 ========== */
+/* 修改说明：调整Logo的显示效果和对齐方式 */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 0.5rem);
+    flex-shrink: 0;
+}
+
+.logo i {
+    font-size: var(--font-3xl, 2rem);
+    color: var(--primary-color, #667eea);
+}
+
+.logo h1 {
+    font-size: var(--font-2xl, 1.5rem);
+    font-weight: var(--font-bold, 700);
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0;
+    white-space: nowrap;
+}
+
+/* ========== 导航菜单布局 ========== */
+/* 修改说明：调整导航按钮的排列和间距 */
+.nav-menu {
+    display: flex;
+    gap: var(--spacing-sm, 0.5rem);
+    align-items: center;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm, 0.5rem);
+    padding: 0.75rem var(--spacing-lg, 1.5rem);
+    border: none;
+    border-radius: var(--radius-round, 25px);
+    background: transparent;
+    color: var(--text-secondary, #666);
+    font-weight: var(--font-medium, 500);
+    font-size: var(--font-base, 1rem);
+    cursor: pointer;
+    transition: all var(--transition-normal, 0.3s ease);
+    white-space: nowrap;
+    min-height: 44px; /* 确保触摸友好 */
+}
+
+.nav-btn:hover {
+    background: var(--primary-light, rgba(102, 126, 234, 0.1));
+    color: var(--primary-color, #667eea);
+    transform: translateY(-1px);
+}
+
+.nav-btn.active {
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    color: white;
+    box-shadow: var(--shadow-primary, 0 4px 15px rgba(102, 126, 234, 0.3));
+}
+
+.nav-btn i {
+    font-size: var(--font-lg, 1.125rem);
+}
+
+/* ========== 主要内容区域布局 ========== */
+/* 修改说明：调整主内容区域的间距和最小高度 */
+.main-content {
+    padding: var(--spacing-xl, 2rem) 0;
+    min-height: calc(100vh - 80px);
+}
+
+.view-container {
+    background: var(--card-background, rgba(255, 255, 255, 0.95));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: var(--radius-xl, 20px);
+    padding: var(--spacing-xl, 2rem);
+    box-shadow: var(--shadow-large, 0 8px 30px rgba(0, 0, 0, 0.12));
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* ========== 🔥 重新设计的筛选区域布局 ========== */
+/* 修改说明：筛选区域单行布局，搜索框和下拉框在同一行 */
+.filter-section {
+    background: var(--bg-light, #f8f9ff);
+    border-radius: var(--radius-large, 15px);
+    padding: var(--spacing-xl, 2rem);
+    margin-bottom: var(--spacing-xl, 2rem);
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+    box-shadow: var(--shadow-small, 0 2px 10px rgba(0, 0, 0, 0.05));
+}
+
+/* 🔥 筛选条件行 - 修改网格布局以支持下载按钮 */
+.filter-row {
+    display: grid;
+    /* 三个下拉框各占0.2fr，搜索框占0.3fr，下载按钮占0.1fr */
+    grid-template-columns: 0.18fr 0.18fr 0.18fr 0.35fr 0.11fr;
+    gap: var(--spacing-lg, 1.5rem);
+    align-items: end; /* 底部对齐 */
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* 筛选组件容器 - 下拉框组 */
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm, 0.5rem);
+}
+
+.filter-group label {
+    font-weight: var(--font-semibold, 600);
+    color: var(--text-color, #333);
+    font-size: var(--font-sm, 0.9rem);
+    margin-bottom: var(--spacing-xs, 0.25rem);
+    display: block;
+    text-align: left;
+}
+
+/* 🔥 搜索组件 - 占据第4列，与下拉框同行 */
+.search-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm, 0.5rem);
+    position: relative;
+}
+
+.search-group label {
+    font-weight: var(--font-semibold, 600);
+    color: var(--text-color, #333);
+    font-size: var(--font-sm, 0.9rem);
+    margin-bottom: var(--spacing-xs, 0.25rem);
+}
+
+/* 搜索输入框容器 - 输入框和按钮在同一行 */
+.search-input-container {
+    display: flex;
+    width: 100%;
+    position: relative;
+    box-shadow: var(--shadow-medium, 0 4px 15px rgba(0, 0, 0, 0.08));
+    border-radius: var(--radius-medium, 10px);
+    overflow: hidden;
+}
+
+/* 🔥 新增：下载组件 - 占据第5列，宽度为0.1fr */
+.download-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm, 0.5rem);
+    justify-content: flex-end;
+}
+
+.download-group label {
+    font-weight: var(--font-semibold, 600);
+    color: var(--text-color, #333);
+    font-size: var(--font-sm, 0.9rem);
+    margin-bottom: var(--spacing-xs, 0.25rem);
+    text-align: center;
+}
+
+/* 🔥 新增：一键下载按钮样式 */
+.download-btn {
+    width: 100%;
+    height: 44px;
+    padding: 0 var(--spacing-sm, 0.5rem);
+    border: 2px solid var(--success-color, #10b981);
+    border-radius: var(--radius-medium, 10px);
+    background: var(--bg-white, white);
+    color: var(--success-color, #10b981);
+    cursor: pointer;
+    font-weight: var(--font-semibold, 600);
+    font-size: var(--font-sm, 0.9rem);
+    transition: all var(--transition-normal, 0.3s ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs, 0.25rem);
+    box-shadow: var(--shadow-small, 0 2px 8px rgba(0, 0, 0, 0.05));
+    white-space: nowrap;
+    text-align: center;
+}
+
+.download-btn:hover:not(:disabled) {
+    background: var(--success-color, #10b981);
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-success, 0 4px 15px rgba(16, 185, 129, 0.3));
+}
+
+.download-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.download-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    background: var(--bg-gray, #f5f5f5);
+    color: var(--text-muted, #888);
+    border-color: var(--border-color, #e1e5e9);
+}
+
+.download-btn i {
+    font-size: var(--font-sm, 0.9rem);
+}
+
+/* 下载按钮加载状态 */
+.download-btn.loading {
+    pointer-events: none;
+}
+
+.download-btn.loading i {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* 优化选择框样式 */
+.filter-select {
+    width: 100%;
+    height: 44px;
+    padding: 0 var(--spacing-md, 1rem);
+    border: 2px solid var(--border-color, #e1e5e9);
+    border-radius: var(--radius-medium, 10px);
+    background: var(--bg-white, white);
+    color: var(--text-color, #333);
+    font-size: var(--font-base, 1rem);
+    font-weight: var(--font-medium, 500);
+    cursor: pointer;
+    transition: all var(--transition-normal, 0.3s ease);
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right var(--spacing-md, 1rem) center;
+    background-size: 16px;
+    padding-right: 3rem;
+    box-shadow: var(--shadow-small, 0 2px 8px rgba(0, 0, 0, 0.05));
+}
+
+.filter-select:hover {
+    border-color: var(--primary-color, #667eea);
+    box-shadow: var(--shadow-medium, 0 4px 12px rgba(102, 126, 234, 0.15));
+    transform: translateY(-1px);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary-color, #667eea);
+    box-shadow: 0 0 0 3px var(--primary-light, rgba(102, 126, 234, 0.1));
+    transform: translateY(-1px);
+}
+
+/* 🔥 搜索输入框样式 - 与按钮组合 */
+.search-input {
+    flex: 1;
+    height: 44px;
+    padding: 0 var(--spacing-lg, 1.5rem);
+    border: none;
+    font-size: var(--font-base, 1rem);
+    font-weight: var(--font-medium, 500);
+    background: var(--bg-white, white);
+    color: var(--text-color, #333);
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted, #888);
+    font-weight: var(--font-normal, 400);
+}
+
+.search-btn {
+    height: 44px;
+    padding: 0 var(--spacing-xl, 2rem);
+    border: none;
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    color: white;
+    cursor: pointer;
+    font-weight: var(--font-semibold, 600);
+    font-size: var(--font-base, 1rem);
+    transition: all var(--transition-normal, 0.3s ease);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm, 0.5rem);
+    min-width: 80px;
+    border-left: 1px solid var(--border-light, rgba(102, 126, 234, 0.2));
+}
+
+.search-btn:hover {
+    background: var(--primary-gradient-hover, linear-gradient(45deg, #5a67d8, #6b46c1));
+    box-shadow: var(--shadow-primary, 0 2px 8px rgba(102, 126, 234, 0.3));
+}
+
+.search-btn:active {
+    transform: scale(0.98);
+}
+
+/* 清除搜索按钮 */
+.clear-search-btn {
+    position: absolute;
+    right: 90px; /* 搜索按钮宽度 + 间距 */
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted, #888);
+    cursor: pointer;
+    padding: var(--spacing-sm, 0.5rem);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal, 0.3s ease);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.search-input:not(:placeholder-shown) + .clear-search-btn,
+.search-input:focus + .clear-search-btn {
+    opacity: 1;
+    visibility: visible;
+}
+
+.clear-search-btn:hover {
+    background: var(--bg-gray, #f5f5f5);
+    color: var(--text-color, #333);
+    transform: translateY(-50%) scale(1.1);
+}
+
+/* ========== 网格系统 ========== */
+/* 修改说明：定义响应式网格布局 */
+.grid {
+    display: grid;
+    gap: var(--spacing-lg, 1.5rem);
+}
+
+.grid-1 { grid-template-columns: 1fr; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+.grid-auto {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.grid-auto-sm {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.grid-auto-lg {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* ========== 音频列表布局 ========== */
+/* 修改说明：调整音频列表的排列方式 */
+.audio-list {
+    display: grid;
+    gap: var(--spacing-lg, 1.5rem);
+}
+
+.audio-card {
+    background: var(--bg-white, white);
+    border-radius: var(--radius-large, 15px);
+    padding: var(--spacing-lg, 1.5rem);
+    box-shadow: var(--shadow-medium, 0 4px 20px rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+    transition: all var(--transition-normal, 0.3s ease);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-lg, 1.5rem);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.audio-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-large, 0 8px 30px rgba(0, 0, 0, 0.12));
+}
+
+.audio-info {
+    flex: 1;
+    min-width: 0; /* 允许内容收缩 */
+}
+
+.audio-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 120px;
+    flex-shrink: 0;
+}
+
+/* ========== 统计信息布局 ========== */
+/* 修改说明：调整统计卡片的网格布局 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--spacing-lg, 1.5rem);
+    margin-bottom: var(--spacing-2xl, 3rem);
+}
+
+.stat-card {
+    background: var(--bg-white, white);
+    border-radius: var(--radius-large, 15px);
+    padding: var(--spacing-lg, 1.5rem);
+    text-align: center;
+    box-shadow: var(--shadow-medium, 0 4px 20px rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+    transition: all var(--transition-normal, 0.3s ease);
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-large, 0 8px 30px rgba(0, 0, 0, 0.12));
+}
+
+/* ========== 热门音乐布局 ========== */
+/* 修改说明：调整热门音乐展示区域的布局 */
+.popular-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg, 1.5rem);
+}
+
+.popular-card {
+    background: var(--bg-white, white);
+    border-radius: var(--radius-large, 15px);
+    padding: var(--spacing-lg, 1.5rem);
+    box-shadow: var(--shadow-medium, 0 4px 20px rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+    transition: all var(--transition-normal, 0.3s ease);
+}
+
+.popular-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-large, 0 8px 30px rgba(0, 0, 0, 0.12));
+}
+
+/* ========== 分页布局 ========== */
+/* 修改说明：调整分页组件的布局和样式 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md, 1rem);
+    margin-top: var(--spacing-xl, 2rem);
+    padding: var(--spacing-md, 1rem) 0;
+}
+
+.page-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--primary-color, #667eea);
+    border-radius: 50%;
+    background: var(--bg-white, white);
+    color: var(--primary-color, #667eea);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-normal, 0.3s ease);
+    font-weight: var(--font-medium, 500);
+}
+
+.page-btn:hover:not(:disabled) {
+    background: var(--primary-color, #667eea);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.page-info {
+    font-weight: var(--font-semibold, 600);
+    color: var(--text-color, #333);
+    padding: 0 var(--spacing-md, 1rem);
+    white-space: nowrap;
+}
+
+/* ========== 加载和空状态布局 ========== */
+/* 修改说明：调整加载状态和空状态的布局 */
+.loading-container,
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-2xl, 3rem) var(--spacing-md, 1rem);
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color, #667eea);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--spacing-md, 1rem);
+}
+
+.empty-state i {
+    font-size: 4rem;
+    color: var(--text-light, #ddd);
+    margin-bottom: var(--spacing-md, 1rem);
+}
+
+.empty-state h3 {
+    font-size: var(--font-2xl, 1.5rem);
+    margin-bottom: var(--spacing-sm, 0.5rem);
+    color: var(--text-color, #333);
+}
+
+.empty-state p {
+    color: var(--text-secondary, #666);
+    font-size: var(--font-lg, 1.125rem);
+}
+
+/* ========== 音频播放器布局 ========== */
+/* 修改说明：调整底部播放器的布局和定位 */
+.audio-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--card-background, rgba(255, 255, 255, 0.95));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-light, rgba(102, 126, 234, 0.2));
+    padding: var(--spacing-md, 1rem);
+    transform: translateY(100%);
+    transition: transform var(--transition-normal, 0.3s ease);
+    z-index: var(--z-fixed, 300);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.audio-player.player-visible {
+    transform: translateY(0);
+}
+
+.player-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md, 1rem);
+}
+
+.player-info {
+    min-width: 200px;
+    flex-shrink: 0;
+}
+
+.player-controls {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md, 1rem);
+    min-width: 0;
+}
+
+/* ========== Flexbox 工具类 ========== */
+/* 修改说明：快速应用 Flexbox 布局的工具类 */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.justify-evenly { justify-content: space-evenly; }
+
+.flex-1 { flex: 1; }
+.flex-auto { flex: auto; }
+.flex-none { flex: none; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-grow { flex-grow: 1; }
+
+
+/* ========== 间距工具类 ========== */
+/* 修改说明：快速应用间距的工具类 */
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-md { gap: var(--spacing-md); }
+.gap-lg { gap: var(--spacing-lg); }
+.gap-xl { gap: var(--spacing-xl); }
+.gap-2xl { gap: var(--spacing-2xl); }
+
+.p-xs { padding: var(--spacing-xs); }
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); }
+.p-2xl { padding: var(--spacing-2xl); }
+
+.m-xs { margin: var(--spacing-xs); }
+.m-sm { margin: var(--spacing-sm); }
+.m-md { margin: var(--spacing-md); }
+.m-lg { margin: var(--spacing-lg); }
+.m-xl { margin: var(--spacing-xl); }
+.m-2xl { margin: var(--spacing-2xl); }

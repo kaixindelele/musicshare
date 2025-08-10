@@ -1,0 +1,432 @@
+/* ========== 月度音乐精选系统 - 主题变量文件 ========== */
+/* 
+ * 文件功能：定义全局CSS变量，支持主题切换和颜色管理
+ * 修改影响：影响整体色彩风格和视觉主题
+ * 主要内容：颜色变量、间距变量、字体变量、阴影变量、过渡变量
+ */
+
+/* ========== 根变量定义 ========== */
+/* 修改说明：这些变量被整个网站使用，修改会影响全局样式 */
+:root {
+    /* ========== 主色调 ========== */
+    --primary-color: #667eea;
+    --primary-light: rgba(102, 126, 234, 0.1);
+    --primary-dark: #5a67d8;
+    --primary-gradient: linear-gradient(45deg, #667eea, #764ba2);
+    --primary-gradient-hover: linear-gradient(45deg, #5a67d8, #6b46c1);
+    
+    /* ========== 辅助色彩 ========== */
+    --secondary-color: #764ba2;
+    --secondary-light: rgba(118, 75, 162, 0.1);
+    --secondary-dark: #6b46c1;
+    
+    /* ========== 功能色彩 ========== */
+    --success-color: #10b981;
+    --success-light: rgba(16, 185, 129, 0.1);
+    --success-dark: #059669;
+    --success-hover: #0d9488;
+    
+    --error-color: #ef4444;
+    --error-light: rgba(239, 68, 68, 0.1);
+    --error-dark: #dc2626;
+    --error-hover: #c0392b;
+    
+    --warning-color: #f59e0b;
+    --warning-light: rgba(245, 158, 11, 0.1);
+    --warning-dark: #d97706;
+    --warning-hover: #e67e22;
+    
+    --info-color: #3b82f6;
+    --info-light: rgba(59, 130, 246, 0.1);
+    --info-dark: #2563eb;
+    --info-hover: #1d4ed8;
+    
+    --danger-color: #ef4444;
+    --danger-light: rgba(239, 68, 68, 0.1);
+    --danger-dark: #dc2626;
+    --danger-hover: #b91c1c;
+    
+    /* ========== 文本颜色 ========== */
+    --text-color: #333333;
+    --text-secondary: #666666;
+    --text-muted: #888888;
+    --text-light: #dddddd;
+    --text-white: #ffffff;
+    --text-black: #000000;
+    
+    /* ========== 背景颜色 ========== */
+    --bg-white: #ffffff;
+    --bg-light: #f8f9ff;
+    --bg-gray: #f5f5f5;
+    --bg-dark: #2d2d2d;
+    --bg-black: #1a1a1a;
+    
+    /* ========== 渐变背景 ========== */
+    --body-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --header-background: rgba(255, 255, 255, 0.95);
+    --card-background: rgba(255, 255, 255, 0.95);
+    
+    /* ========== 边框颜色 ========== */
+    --border-color: #e1e5e9;
+    --border-light: rgba(102, 126, 234, 0.1);
+    --border-dark: #d1d5db;
+    --border-focus: #667eea;
+    
+    /* ========== 🔥 新增：表单相关颜色变量 ========== */
+    /* 表单容器 */
+    --form-background: #ffffff;
+    --form-border: rgba(102, 126, 234, 0.1);
+    --form-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    
+    /* 输入框状态 */
+    --input-background: #ffffff;
+    --input-border: #e1e5e9;
+    --input-border-hover: #667eea;
+    --input-border-focus: #667eea;
+    --input-border-error: #ef4444;
+    --input-text: #333333;
+    --input-placeholder: #888888;
+    --input-disabled: #f5f5f5;
+    --input-disabled-text: #cccccc;
+    
+    /* 输入框阴影 */
+    --input-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --input-shadow-hover: 0 4px 12px rgba(102, 126, 234, 0.15);
+    --input-shadow-focus: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    --input-shadow-error: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    
+    /* 标签和提示文字 */
+    --label-color: #333333;
+    --label-required: #ef4444;
+    --hint-color: #888888;
+    --char-count-color: #666666;
+    --char-count-warning: #f59e0b;
+    --char-count-error: #ef4444;
+    
+    /* 单选按钮和复选框 */
+    --radio-border: #e1e5e9;
+    --radio-checked: #667eea;
+    --radio-background: #ffffff;
+    --radio-hover: rgba(102, 126, 234, 0.1);
+    
+    /* 文件上传区域 */
+    --upload-background: #f8f9ff;
+    --upload-border: #e1e5e9;
+    --upload-border-hover: #667eea;
+    --upload-border-active: #667eea;
+    --upload-text: #666666;
+    --upload-icon: #667eea;
+    --upload-drag-over: rgba(102, 126, 234, 0.1);
+    
+    /* 按钮变量 */
+    --btn-primary-bg: linear-gradient(45deg, #667eea, #764ba2);
+    --btn-primary-hover: linear-gradient(45deg, #5a67d8, #6b46c1);
+    --btn-primary-text: #ffffff;
+    --btn-primary-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    
+    --btn-secondary-bg: #ffffff;
+    --btn-secondary-border: #e1e5e9;
+    --btn-secondary-text: #667eea;
+    --btn-secondary-hover: #f8f9ff;
+    
+    --btn-success-bg: #10b981;
+    --btn-success-hover: #059669;
+    --btn-success-text: #ffffff;
+    --btn-success-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    
+    --btn-danger-bg: #ef4444;
+    --btn-danger-hover: #dc2626;
+    --btn-danger-text: #ffffff;
+    --btn-danger-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    
+    --btn-disabled-bg: #f5f5f5;
+    --btn-disabled-text: #cccccc;
+    --btn-disabled-border: #e1e5e9;
+    
+    /* 进度条 */
+    --progress-background: #e1e5e9;
+    --progress-fill: linear-gradient(45deg, #667eea, #764ba2);
+    --progress-text: #333333;
+    
+    /* ========== 阴影变量 ========== */
+    --shadow-small: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --shadow-large: 0 8px 30px rgba(0, 0, 0, 0.12);
+    --shadow-primary: 0 4px 15px rgba(102, 126, 234, 0.3);
+    --shadow-success: 0 4px 15px rgba(16, 185, 129, 0.3);
+    --shadow-error: 0 4px 15px rgba(239, 68, 68, 0.3);
+    --shadow-warning: 0 4px 15px rgba(245, 158, 11, 0.3);
+    --shadow-info: 0 4px 15px rgba(59, 130, 246, 0.3);
+    
+    /* ========== 间距变量 ========== */
+    --spacing-xs: 0.25rem;   /* 4px */
+    --spacing-sm: 0.5rem;    /* 8px */
+    --spacing-md: 1rem;      /* 16px */
+    --spacing-lg: 1.5rem;    /* 24px */
+    --spacing-xl: 2rem;      /* 32px */
+    --spacing-2xl: 3rem;     /* 48px */
+    --spacing-3xl: 4rem;     /* 64px */
+    
+    /* ========== 字体变量 ========== */
+    --font-xs: 0.75rem;      /* 12px */
+    --font-sm: 0.875rem;     /* 14px */
+    --font-base: 1rem;       /* 16px */
+    --font-lg: 1.125rem;     /* 18px */
+    --font-xl: 1.25rem;      /* 20px */
+    --font-2xl: 1.5rem;      /* 24px */
+    --font-3xl: 2rem;        /* 32px */
+    --font-4xl: 2.5rem;      /* 40px */
+    
+    /* 字体粗细 */
+    --font-light: 300;
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    --font-black: 900;
+    
+    /* ========== 圆角变量 ========== */
+    --radius-small: 4px;
+    --radius-medium: 8px;
+    --radius-large: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+    --radius-round: 50px;
+    --radius-full: 9999px;
+    
+    /* ========== 过渡变量 ========== */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.6s ease;
+    --transition-bounce: 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    
+    /* ========== Z-index 层级 ========== */
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal: 1000;
+    --z-toast: 1100;
+    --z-tooltip: 1200;
+    
+    /* ========== 滚动条变量 ========== */
+    --scrollbar-thumb: linear-gradient(45deg, #667eea, #764ba2);
+    --scrollbar-thumb-hover: linear-gradient(45deg, #5a67d8, #6b46c1);
+    --scrollbar-track: rgba(0, 0, 0, 0.1);
+    
+    /* ========== 选择文本变量 ========== */
+    --selection-bg: rgba(102, 126, 234, 0.3);
+    --selection-color: inherit;
+    
+    /* ========== 焦点变量 ========== */
+    --focus-color: #667eea;
+    --focus-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ========== 深色主题变量 ========== */
+/* 修改说明：当用户偏好深色主题时自动应用 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* 重新定义深色主题下的颜色 */
+        --text-color: #ffffff;
+        --text-secondary: #cccccc;
+        --text-muted: #999999;
+        --text-light: #666666;
+        
+        --bg-white: #1a1a1a;
+        --bg-light: #2d2d2d;
+        --bg-gray: #404040;
+        
+        --card-background: rgba(42, 42, 42, 0.95);
+        --header-background: rgba(26, 26, 26, 0.95);
+        
+        --border-color: #404040;
+        --border-light: rgba(255, 255, 255, 0.1);
+        --border-dark: #555555;
+        
+        /* 🔥 深色主题表单变量 */
+        --form-background: #2d2d2d;
+        --form-border: rgba(255, 255, 255, 0.1);
+        
+        --input-background: #404040;
+        --input-border: #555555;
+        --input-text: #ffffff;
+        --input-placeholder: #999999;
+        --input-disabled: #2d2d2d;
+        --input-disabled-text: #666666;
+        
+        --label-color: #ffffff;
+        --hint-color: #cccccc;
+        --char-count-color: #999999;
+        
+        --upload-background: #404040;
+        --upload-border: #555555;
+        --upload-text: #cccccc;
+        
+        --btn-secondary-bg: #404040;
+        --btn-secondary-border: #555555;
+        --btn-secondary-text: #ffffff;
+        --btn-secondary-hover: #4a4a4a;
+        
+        --progress-background: #404040;
+    }
+}
+
+/* ========== 高对比度主题变量 ========== */
+/* 修改说明：为视觉障碍用户提供高对比度支持 */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #000080;
+        --text-color: #000000;
+        --bg-white: #ffffff;
+        --border-color: #000000;
+        --input-border: #000000;
+        --input-border-focus: #000080;
+        
+        /* 移除阴影以提高对比度 */
+        --shadow-small: none;
+        --shadow-medium: none;
+        --shadow-large: none;
+        --input-shadow: none;
+        --input-shadow-hover: none;
+    }
+}
+
+/* ========== 减少动画主题变量 ========== */
+/* 修改说明：为偏好减少动画的用户提供支持 */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-fast: 0.01ms;
+        --transition-normal: 0.01ms;
+        --transition-slow: 0.01ms;
+        --transition-bounce: 0.01ms;
+    }
+}
+
+/* ========== 打印主题变量 ========== */
+/* 修改说明：为打印优化颜色变量 */
+@media print {
+    :root {
+        --primary-color: #000000;
+        --text-color: #000000;
+        --bg-white: #ffffff;
+        --card-background: #ffffff;
+        --form-background: #ffffff;
+        --input-background: #ffffff;
+        --border-color: #000000;
+        
+        /* 移除所有阴影 */
+        --shadow-small: none;
+        --shadow-medium: none;
+        --shadow-large: none;
+        --form-shadow: none;
+        --input-shadow: none;
+    }
+}
+
+/* ========== 主题切换工具类 ========== */
+/* 修改说明：提供手动主题切换的CSS类 */
+
+/* 强制浅色主题 */
+.theme-light {
+    color-scheme: light;
+}
+
+/* 强制深色主题 */
+.theme-dark {
+    color-scheme: dark;
+    
+    --text-color: #ffffff;
+    --text-secondary: #cccccc;
+    --text-muted: #999999;
+    
+    --bg-white: #1a1a1a;
+    --bg-light: #2d2d2d;
+    --bg-gray: #404040;
+    
+    --card-background: rgba(42, 42, 42, 0.95);
+    --header-background: rgba(26, 26, 26, 0.95);
+    
+    --border-color: #404040;
+    --border-light: rgba(255, 255, 255, 0.1);
+    
+    --form-background: #2d2d2d;
+    --input-background: #404040;
+    --input-border: #555555;
+    --input-text: #ffffff;
+    --input-placeholder: #999999;
+    
+    --label-color: #ffffff;
+    --hint-color: #cccccc;
+    --char-count-color: #999999;
+    
+    --upload-background: #404040;
+    --upload-border: #555555;
+    --upload-text: #cccccc;
+}
+
+/* 高对比度主题 */
+.theme-high-contrast {
+    --primary-color: #000080 !important;
+    --text-color: #000000 !important;
+    --bg-white: #ffffff !important;
+    --border-color: #000000 !important;
+    --input-border: #000000 !important;
+    --input-border-focus: #000080 !important;
+    
+    --shadow-small: none !important;
+    --shadow-medium: none !important;
+    --shadow-large: none !important;
+    --input-shadow: none !important;
+    --input-shadow-hover: none !important;
+}
+
+/* ========== 主题变量使用示例和文档 ========== */
+/*
+使用方式示例：
+
+1. 基础颜色使用：
+   background: var(--bg-white);
+   color: var(--text-color);
+   border: 1px solid var(--border-color);
+
+2. 状态颜色使用：
+   color: var(--success-color);
+   background: var(--error-light);
+   border-color: var(--warning-color);
+
+3. 表单元素使用：
+   background: var(--input-background);
+   border: 2px solid var(--input-border);
+   box-shadow: var(--input-shadow);
+
+4. 按钮使用：
+   background: var(--btn-primary-bg);
+   color: var(--btn-primary-text);
+   box-shadow: var(--btn-primary-shadow);
+
+5. 间距和字体使用：
+   padding: var(--spacing-md);
+   font-size: var(--font-base);
+   border-radius: var(--radius-medium);
+
+6. 过渡效果使用：
+   transition: all var(--transition-normal);
+*/
+
+/* ========== 版本信息 ========== */
+/*
+ * 版本：v1.1.0
+ * 更新日期：2025-08-05
+ * 更新内容：新增表单相关的CSS变量，支持完整的表单组件样式
+ * 
+ * 变量统计：
+ * - 颜色变量：80+ 个
+ * - 间距变量：7 个
+ * - 字体变量：15 个
+ * - 圆角变量：7 个
+ * - 过渡变量：4 个
+ * - 层级变量：6 个
+ * - 其他变量：10+ 个
+ * 
+ * 总计：120+ 个CSS变量
+ */

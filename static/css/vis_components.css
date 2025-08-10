@@ -1,0 +1,317 @@
+
+/* ========== 标签组件 ========== */
+/* 修改说明：调整标签的样式和颜色变体 */
+.tag.tag-genre {
+    background: linear-gradient(45deg, #9b59b6, #8e44ad);
+}
+
+.tag.tag-mood {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+}
+
+.tag.tag-instrument {
+    background: linear-gradient(45deg, #e67e22, #d35400);
+}
+
+.tag.tag-tempo {
+    background: linear-gradient(45deg, #27ae60, #229954);
+}
+
+.tag.tag-year {
+    background: linear-gradient(45deg, #f39c12, #e67e22);
+}
+
+/* ========== 加载状态组件 ========== */
+/* 修改说明：调整加载动画和骨架屏的样式 */
+.loading-card {
+    background: var(--bg-white, white);
+    border-radius: var(--radius-large, 15px);
+    padding: var(--spacing-lg, 1.5rem);
+    box-shadow: var(--shadow-medium, 0 4px 20px rgba(0, 0, 0, 0.08));
+    border: 1px solid var(--border-light, rgba(102, 126, 234, 0.1));
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: var(--radius-small, 5px);
+}
+
+.skeleton-title {
+    height: 24px;
+    width: 80%;
+    margin-bottom: var(--spacing-md, 1rem);
+}
+
+.skeleton-text {
+    height: 16px;
+    width: 100%;
+    margin-bottom: var(--spacing-sm, 0.5rem);
+}
+
+.skeleton-text:last-child {
+    width: 60%;
+    margin-bottom: 0;
+}
+
+@keyframes loading {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ========== 错误状态组件 ========== */
+/* 修改说明：调整错误提示和重试按钮的样式 */
+.error-state {
+    text-align: center;
+    padding: var(--spacing-2xl, 3rem) var(--spacing-md, 1rem);
+    background: var(--error-light, rgba(231, 76, 60, 0.1));
+    border-radius: var(--radius-large, 15px);
+    border: 1px solid var(--error-color, #e74c3c);
+}
+
+.error-state i {
+    font-size: 4rem;
+    color: var(--error-color, #e74c3c);
+    margin-bottom: var(--spacing-md, 1rem);
+}
+
+.error-state h3 {
+    font-size: var(--font-2xl, 1.5rem);
+    margin-bottom: var(--spacing-sm, 0.5rem);
+    color: var(--error-color, #e74c3c);
+    font-weight: var(--font-bold, 700);
+}
+
+.error-state p {
+    color: var(--text-secondary, #666);
+    font-size: var(--font-lg, 1.125rem);
+    margin-bottom: var(--spacing-lg, 1.5rem);
+}
+
+.retry-btn {
+    background: var(--error-color, #e74c3c);
+    color: white;
+    border: none;
+    padding: 0.75rem var(--spacing-lg, 1.5rem);
+    border-radius: var(--radius-medium, 10px);
+    font-weight: var(--font-semibold, 600);
+    cursor: pointer;
+    transition: all var(--transition-normal, 0.3s ease);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm, 0.5rem);
+}
+
+.retry-btn:hover {
+    background: var(--error-hover, #c0392b);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-error, 0 4px 15px rgba(231, 76, 60, 0.3));
+}
+
+/* ========== 音频波形可视化组件 ========== */
+/* 修改说明：调整音频波形显示的样式（如果使用） */
+.audio-visualizer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 40px;
+    padding: var(--spacing-sm, 0.5rem);
+}
+
+.visualizer-bar {
+    width: 3px;
+    background: var(--primary-gradient, linear-gradient(45deg, #667eea, #764ba2));
+    border-radius: 2px;
+    animation: visualizer 1s ease-in-out infinite;
+}
+
+.visualizer-bar:nth-child(1) { animation-delay: 0.1s; }
+.visualizer-bar:nth-child(2) { animation-delay: 0.2s; }
+.visualizer-bar:nth-child(3) { animation-delay: 0.3s; }
+.visualizer-bar:nth-child(4) { animation-delay: 0.4s; }
+.visualizer-bar:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes visualizer {
+    0%, 100% {
+        height: 10px;
+    }
+    50% {
+        height: 30px;
+    }
+}
+
+/* ========== 响应式组件调整 ========== */
+/* 修改说明：调整组件在不同屏幕尺寸下的显示效果 */
+
+/* 平板设备调整 */
+@media (max-width: 768px) {
+    .audio-actions {
+        flex-direction: row;
+        gap: var(--spacing-sm, 0.5rem);
+    }
+    
+    .action-btn {
+        flex: 1;
+        font-size: var(--font-xs, 0.75rem);
+        padding: var(--spacing-sm, 0.5rem);
+        min-height: 40px;
+    }
+    
+    .upload-form {
+        padding: var(--spacing-lg, 1.5rem);
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .submit-btn,
+    .reset-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .message-toast {
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+        max-width: none;
+    }
+    
+    .search-group {
+        max-width: none;
+    }
+    
+    .player-content {
+        padding: var(--spacing-sm, 0.5rem);
+    }
+    
+    .control-btn {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* 手机设备调整 */
+@media (max-width: 480px) {
+    .audio-tags {
+        gap: 0.25rem;
+    }
+    
+    .tag {
+        font-size: var(--font-xs, 0.7rem);
+        padding: 0.2rem 0.5rem;
+    }
+    
+    .upload-form {
+        padding: var(--spacing-md, 1rem);
+    }
+    
+    .file-upload-area {
+        padding: var(--spacing-lg, 1.5rem);
+    }
+    
+    .upload-placeholder i {
+        font-size: 2rem;
+    }
+    
+    .submit-btn,
+    .reset-btn {
+        font-size: var(--font-base, 1rem);
+        padding: 0.75rem var(--spacing-lg, 1.5rem);
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .stat-content h3 {
+        font-size: var(--font-2xl, 1.5rem);
+    }
+    
+    .progress-container {
+        flex-direction: column;
+        gap: var(--spacing-sm, 0.5rem);
+    }
+    
+    .time-current,
+    .time-total {
+        min-width: auto;
+    }
+}
+
+/* ========== 打印样式优化 ========== */
+/* 修改说明：优化组件的打印显示效果 */
+@media print {
+    .action-btn,
+    .control-btn,
+    .submit-btn,
+    .reset-btn,
+    .search-btn,
+    .clear-search-btn,
+    .retry-btn {
+        display: none;
+    }
+    
+    .audio-card {
+        break-inside: avoid;
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+    
+    .upload-form {
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+    
+    .message-toast {
+        display: none;
+    }
+    
+    .audio-player {
+        display: none;
+    }
+    
+    .loading-spinner,
+    .audio-visualizer {
+        display: none;
+    }
+}
+
+/* ========== 高对比度模式优化 ========== */
+/* 修改说明：为视觉障碍用户优化组件对比度 */
+@media (prefers-contrast: high) {
+    .action-btn,
+    .submit-btn,
+    .reset-btn,
+    .search-btn {
+        border-width: 3px;
+    }
+    
+    .audio-card,
+    .upload-form,
+    .stat-card {
+        border-width: 2px;
+        border-color: #000;
+    }
+    
+    .tag {
+        border: 2px solid #000;
+    }
+    
+    .progress-fill {
+        background: #000;
+    }
+    
+    .message-toast {
+        border-width: 3px;
+    }
+}

@@ -1,0 +1,467 @@
+/* ========== 🔥 新增：表单布局样式 ========== */
+/* 修改说明：为"分享你的音乐"表单添加布局相关样式 */
+
+/* 标签页内容区域布局 */
+.tab-content {
+    position: relative;
+    min-height: 400px;
+}
+
+.tab-pane {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* 分享音乐表单的特殊布局 */
+.share-music-form {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) 0;
+}
+
+/* 表单网格布局 */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+.form-grid.two-columns {
+    grid-template-columns: 1fr 1fr;
+}
+
+.form-grid.three-columns {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* 表单行布局 */
+.form-row {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-row .form-group.narrow {
+    flex: 0 0 auto;
+    min-width: 120px;
+}
+
+.form-row .form-group.wide {
+    flex: 2;
+}
+
+/* 全宽表单组 */
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* 文件上传区域布局 */
+.upload-section {
+    grid-column: 1 / -1;
+    margin: var(--spacing-lg) 0;
+}
+
+/* 表单分组布局 */
+.form-section {
+    margin-bottom: var(--spacing-2xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.form-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.form-section-title {
+    font-size: var(--font-lg);
+    font-weight: var(--font-semibold);
+    color: var(--text-color);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 2px solid var(--primary-light);
+    position: relative;
+}
+
+.form-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: var(--primary-color);
+}
+
+.form-section-description {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.5;
+}
+
+/* 单选按钮组的特殊布局 */
+.radio-group-horizontal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+}
+
+.radio-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.radio-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* 表单步骤布局（如果需要多步表单） */
+.form-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-2xl);
+    padding: 0 var(--spacing-lg);
+}
+
+.form-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+}
+
+.form-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 60%;
+    right: -40%;
+    height: 2px;
+    background: var(--border-light);
+    z-index: 1;
+}
+
+.form-step.active:not(:last-child)::after {
+    background: var(--primary-color);
+}
+
+.form-step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--border-light);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-medium);
+    font-size: var(--font-sm);
+    margin-bottom: var(--spacing-xs);
+    position: relative;
+    z-index: 2;
+    transition: all var(--transition-normal);
+}
+
+.form-step.active .form-step-number {
+    background: var(--primary-color);
+    color: white;
+}
+
+.form-step.completed .form-step-number {
+    background: var(--success-color);
+    color: white;
+}
+
+.form-step-label {
+    font-size: var(--font-xs);
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.3;
+}
+
+.form-step.active .form-step-label {
+    color: var(--primary-color);
+    font-weight: var(--font-medium);
+}
+
+/* 表单固定底部操作栏 */
+.form-sticky-footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-light);
+    padding: var(--spacing-md) 0;
+    margin-top: var(--spacing-xl);
+    backdrop-filter: blur(10px);
+    z-index: var(--z-sticky);
+}
+
+.form-sticky-footer .form-actions {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* 表单侧边栏布局（如果有帮助信息） */
+.form-with-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--spacing-2xl);
+    align-items: start;
+}
+
+.form-sidebar {
+    background: var(--bg-light);
+    border-radius: var(--radius-large);
+    padding: var(--spacing-lg);
+    border: 1px solid var(--border-light);
+    position: sticky;
+    top: var(--spacing-lg);
+}
+
+.form-sidebar-title {
+    font-size: var(--font-base);
+    font-weight: var(--font-semibold);
+    color: var(--text-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.form-sidebar-content {
+    font-size: var(--font-sm);
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.form-sidebar-content ul {
+    margin: var(--spacing-sm) 0;
+    padding-left: var(--spacing-lg);
+}
+
+.form-sidebar-content li {
+    margin-bottom: var(--spacing-xs);
+}
+
+/* 表单进度指示器 */
+.form-progress {
+    position: sticky;
+    top: 0;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border-light);
+    padding: var(--spacing-sm) 0;
+    margin-bottom: var(--spacing-lg);
+    z-index: var(--z-sticky);
+}
+
+.form-progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--border-light);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.form-progress-fill {
+    height: 100%;
+    background: var(--primary-gradient);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal);
+    position: relative;
+}
+
+.form-progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.2) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0.2) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 1rem 1rem;
+    animation: progress-stripes 1s linear infinite;
+}
+
+/* 响应式布局调整 */
+@media (max-width: 1024px) {
+    .form-with-sidebar {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .form-sidebar {
+        position: static;
+        order: -1;
+    }
+    
+    .form-grid.three-columns {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .share-music-form {
+        padding: var(--spacing-md) 0;
+    }
+    
+    .form-grid.two-columns,
+    .form-grid.three-columns {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .form-row .form-group {
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .radio-group-horizontal {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .radio-group-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-steps {
+        padding: 0;
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .form-step-label {
+        font-size: 10px;
+    }
+    
+    .form-sticky-footer {
+        margin-left: calc(-1 * var(--spacing-md));
+        margin-right: calc(-1 * var(--spacing-md));
+        padding-left: var(--spacing-md);
+        padding-right: var(--spacing-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .form-steps {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    .form-step:not(:last-child)::after {
+        display: none;
+    }
+    
+    .form-step {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+    }
+    
+    .form-step-number {
+        margin-right: var(--spacing-sm);
+        margin-bottom: 0;
+    }
+    
+    .form-section-title {
+        font-size: var(--font-base);
+    }
+    
+    .form-sidebar {
+        padding: var(--spacing-md);
+    }
+}
+
+/* 打印样式优化 */
+@media print {
+    .form-sticky-footer,
+    .form-progress,
+    .form-steps {
+        display: none;
+    }
+    
+    .form-container {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .tab-content {
+        min-height: auto;
+    }
+    
+    .form-with-sidebar {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-sidebar {
+        display: none;
+    }
+}
+
+/* 高对比度模式优化 */
+@media (prefers-contrast: high) {
+    .form-section-title::after {
+        background: currentColor;
+    }
+    
+    .form-progress-fill {
+        background: currentColor;
+    }
+    
+    .form-step-number {
+        border: 2px solid currentColor;
+    }
+}
+
+/* 减少动画模式 */
+@media (prefers-reduced-motion: reduce) {
+    .tab-pane {
+        animation: none;
+    }
+    
+    .form-progress-fill::after {
+        animation: none;
+    }
+    
+    @keyframes fadeIn {
+        from, to { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+    }
+}
